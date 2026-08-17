@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Mastery — Complete Developer Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4F46E5;
+  --purple:#7C3AED;
+  --blue:#2563EB;
+  --cyan:#06B6D4;
+  --bg:#F6F7FB;
+  --surface:#FFFFFF;
+  --text:#1E1B2E;
+  --text-muted:#68697C;
+  --border:#E7E8F0;
+  --success:#0EA46F;
+  --success-bg:#E7F9F1;
+  --warning:#B7791F;
+  --warning-bg:#FEF3DA;
+  --error:#C7373F;
+  --error-bg:#FCE9EA;
+  --note-bg:#EEF0FE;
+  --note-text:#4338CA;
+  --grad-primary: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+  --grad-secondary: linear-gradient(135deg, var(--blue) 0%, var(--cyan) 100%);
+  --shadow-sm: 0 1px 2px rgba(30,27,46,0.06);
+  --shadow-md: 0 6px 20px rgba(30,27,46,0.08);
+  --shadow-lg: 0 20px 45px rgba(79,70,229,0.14);
+  --radius: 16px;
+  --sidebar-w: 288px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter', -apple-system, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  font-size:15.5px;
+}
+h1,h2,h3,h4{font-family:'Poppins','Inter',sans-serif; letter-spacing:-0.01em;}
+code, pre, .mono{font-family:'JetBrains Mono', monospace;}
+a{color:inherit; text-decoration:none;}
+ul{list-style:none;}
+
+/* ---------- Layout ---------- */
+.app{display:flex; min-height:100vh;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:var(--sidebar-w);
+  background:linear-gradient(180deg,#1E1B4B 0%, #2D1B69 55%, #1E1B4B 100%);
+  position:fixed; top:0; left:0; height:100vh; overflow-y:auto;
+  padding:26px 18px 40px;
+  z-index:200;
+  transition:transform .3s ease;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15); border-radius:10px;}
+.brand{display:flex; align-items:center; gap:10px; padding:4px 10px 22px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:18px;}
+.brand-mark{
+  width:38px; height:38px; border-radius:11px;
+  background:var(--grad-secondary);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; color:#fff; font-size:16px; font-family:'Poppins';
+  box-shadow:0 6px 16px rgba(6,182,212,0.35);
+}
+.brand-text .t1{color:#fff; font-weight:700; font-size:15px; font-family:'Poppins';}
+.brand-text .t2{color:rgba(255,255,255,0.5); font-size:11px; letter-spacing:.04em; text-transform:uppercase;}
+
+.nav-part{margin-bottom:6px;}
+.nav-part-label{
+  font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  color:rgba(255,255,255,0.38); font-weight:600; padding:14px 10px 6px;
+}
+.nav-link{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:9px; color:rgba(255,255,255,0.72);
+  font-size:13.3px; font-weight:500; cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.nav-link .dot{
+  width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.3); flex:none;
+  transition:background .15s, box-shadow .15s;
+}
+.nav-link:hover{background:rgba(255,255,255,0.06); color:#fff;}
+.nav-link.active{background:rgba(255,255,255,0.1); color:#fff;}
+.nav-link.active .dot{background:var(--cyan); box-shadow:0 0 0 4px rgba(6,182,212,0.25);}
+
+.sidebar-cta{
+  margin-top:20px; padding:14px; border-radius:13px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09);
+}
+.sidebar-cta p{color:rgba(255,255,255,0.6); font-size:11.5px; line-height:1.5;}
+.sidebar-cta .kbd{
+  display:inline-flex; gap:4px; margin-top:8px;
+}
+.sidebar-cta kbd{
+  background:rgba(255,255,255,0.1); color:#fff; font-family:'JetBrains Mono';
+  font-size:10.5px; padding:2px 6px; border-radius:5px; border:1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-toggle{
+  display:none; position:fixed; top:16px; left:16px; z-index:300;
+  width:42px; height:42px; border-radius:11px; background:var(--grad-primary);
+  color:#fff; border:none; box-shadow:var(--shadow-md); font-size:18px; cursor:pointer;
+}
+.sidebar-overlay{display:none; position:fixed; inset:0; background:rgba(20,16,50,0.45); z-index:190;}
+
+/* progress bar */
+.progress-track{position:fixed; top:0; left:var(--sidebar-w); right:0; height:3px; background:transparent; z-index:250;}
+.progress-fill{height:100%; width:0%; background:var(--grad-secondary); transition:width .1s linear;}
+
+/* ---------- Main ---------- */
+.main{margin-left:var(--sidebar-w); flex:1; min-width:0;}
+.content{max-width:920px; margin:0 auto; padding:0 40px 100px;}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--grad-primary);
+  position:relative; overflow:hidden;
+  padding:72px 40px 64px; margin-bottom:56px;
+  border-radius:0 0 32px 32px;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.14) 0, transparent 45%),
+                     radial-gradient(circle at 85% 80%, rgba(6,182,212,0.35) 0, transparent 50%);
+}
+.hero-inner{max-width:920px; margin:0 auto; position:relative; z-index:2;}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22);
+  color:#fff; font-size:12px; font-weight:600; letter-spacing:.04em;
+  padding:6px 14px; border-radius:999px; margin-bottom:22px;
+}
+.hero-eyebrow .pulse{width:7px; height:7px; border-radius:50%; background:#67E8F9; box-shadow:0 0 0 4px rgba(103,232,249,0.3);}
+.hero h1{color:#fff; font-size:44px; font-weight:800; line-height:1.12; margin-bottom:16px;}
+.hero h1 span{background:linear-gradient(90deg,#67E8F9,#C4B5FD); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lead{color:rgba(255,255,255,0.82); font-size:16.5px; max-width:600px; margin-bottom:32px;}
+.hero-stats{display:flex; gap:14px; flex-wrap:wrap;}
+.stat-chip{
+  background:rgba(255,255,255,0.1); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.18); border-radius:14px;
+  padding:14px 20px; min-width:120px;
+}
+.stat-chip .num{color:#fff; font-family:'Poppins'; font-weight:700; font-size:22px;}
+.stat-chip .lbl{color:rgba(255,255,255,0.68); font-size:11.5px; letter-spacing:.03em; text-transform:uppercase; margin-top:2px;}
+.level-badge{
+  display:inline-block; margin-top:26px; padding:7px 16px; border-radius:999px;
+  background:rgba(255,255,255,0.95); color:var(--indigo); font-weight:700; font-size:12.5px;
+  letter-spacing:.03em;
+}
+
+/* ---------- TOC ---------- */
+.toc-section{margin-bottom:64px;}
+.section-kicker{
+  display:flex; align-items:center; gap:10px; margin-bottom:6px;
+}
+.section-kicker .bar{width:26px; height:4px; border-radius:4px; background:var(--grad-secondary);}
+.section-kicker span{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--blue);}
+.section-title{font-size:27px; font-weight:800; margin-bottom:8px;}
+.section-sub{color:var(--text-muted); font-size:14.5px; margin-bottom:28px; max-width:640px;}
+
+.toc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+.toc-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; box-shadow:var(--shadow-sm); transition:transform .18s, box-shadow .18s, border-color .18s;
+  cursor:pointer;
+}
+.toc-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:transparent;}
+.toc-card .part-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:30px; height:30px; border-radius:9px; background:var(--grad-primary);
+  color:#fff; font-family:'Poppins'; font-weight:700; font-size:12.5px; margin-bottom:12px;
+}
+.toc-card h4{font-size:15.5px; font-weight:700; margin-bottom:8px;}
+.toc-card ul li{
+  font-size:12.8px; color:var(--text-muted); padding:3px 0; display:flex; gap:6px; align-items:baseline;
+}
+.toc-card ul li::before{content:"—"; color:var(--cyan); font-weight:700;}
+
+/* ---------- Part header ---------- */
+.part-block{margin-bottom:60px;}
+.part-header{
+  background:var(--grad-primary); border-radius:18px; padding:26px 30px; margin-bottom:28px;
+  display:flex; align-items:center; gap:16px; box-shadow:var(--shadow-lg);
+  position:relative; overflow:hidden;
+}
+.part-header::after{
+  content:""; position:absolute; right:-30px; top:-30px; width:140px; height:140px; border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.part-badge{
+  background:rgba(255,255,255,0.2); color:#fff; font-family:'Poppins'; font-weight:800;
+  font-size:15px; width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex:none;
+}
+.part-header h2{color:#fff; font-size:21px; font-weight:700;}
+.part-header p{color:rgba(255,255,255,0.78); font-size:13px; margin-top:2px;}
+
+/* ---------- Topic Card ---------- */
+.topic{
+  background:var(--surface); border:1px solid var(--border); border-radius:20px;
+  padding:28px 30px; margin-bottom:22px; box-shadow:var(--shadow-sm); scroll-margin-top:24px;
+}
+.topic-head{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+.topic-num{
+  font-family:'Poppins'; font-weight:800; font-size:13px; color:#fff;
+  background:var(--grad-secondary); width:38px; height:38px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.topic-head h3{font-size:19px; font-weight:700;}
+.topic-purpose{
+  display:inline-flex; align-items:center; gap:6px; background:var(--note-bg); color:var(--note-text);
+  font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; margin-bottom:16px;
+}
+.topic p.desc{margin-bottom:12px; color:var(--text); font-size:14.7px;}
+.topic ul.bullets{margin:10px 0 16px 0;}
+.topic ul.bullets li{
+  position:relative; padding-left:22px; margin-bottom:8px; font-size:14.3px; color:#3B394D;
+}
+.topic ul.bullets li::before{
+  content:"✓"; position:absolute; left:0; top:1px; color:var(--success); font-weight:700; font-size:12.5px;
+}
+
+/* step list (numbered, for procedures) */
+.steps{margin:14px 0 18px 0; counter-reset:step;}
+.step{
+  display:flex; gap:14px; padding:12px 0; border-bottom:1px dashed var(--border);
+}
+.step:last-child{border-bottom:none;}
+.step-circle{
+  counter-increment:step; content:counter(step);
+  width:28px; height:28px; border-radius:50%; background:var(--grad-primary); color:#fff;
+  font-family:'Poppins'; font-weight:700; font-size:12.5px; display:flex; align-items:center; justify-content:center; flex:none;
+}
+.step-circle::before{content:counter(step);}
+.step-text{font-size:14.3px; padding-top:3px;}
+
+/* code block */
+.code-block{
+  background:#171526; border-radius:13px; padding:16px 18px; margin:14px 0 18px;
+  overflow-x:auto; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+.code-block .code-tag{
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+}
+.code-block .code-tag span{font-size:10.5px; color:#8B87B0; letter-spacing:.06em; text-transform:uppercase; font-family:'Inter'; font-weight:600;}
+.code-block .dots{display:flex; gap:5px;}
+.code-block .dots i{width:8px; height:8px; border-radius:50%; display:inline-block;}
+.code-block pre{color:#D6D3F0; font-size:13px; line-height:1.7; white-space:pre-wrap; word-break:break-word;}
+.code-block .cmt{color:#6C6890;}
+.code-block .g{color:#67E8F9;}
+
+/* tables */
+.table-wrap{margin:14px 0 20px; border-radius:13px; overflow:hidden; border:1px solid var(--border);}
+table{width:100%; border-collapse:collapse;}
+thead tr{background:var(--grad-primary);}
+thead th{color:#fff; font-size:12.5px; font-weight:600; text-align:left; padding:11px 16px;}
+tbody td{padding:11px 16px; font-size:13.3px; border-top:1px solid var(--border); color:#3B394D;}
+tbody tr:nth-child(even){background:#FAFAFD;}
+tbody tr:hover{background:var(--note-bg);}
+code.kbd{
+  background:#EEF0FE; color:var(--note-text); font-family:'JetBrains Mono'; font-size:12px;
+  padding:2px 7px; border-radius:6px; border:1px solid #DEE1FB;
+}
+
+/* visual placeholder */
+.visual{
+  border:1.5px dashed #C7C9F5; background:linear-gradient(180deg,#FAFAFF,#F3F1FF);
+  border-radius:14px; padding:18px 20px; margin:14px 0 18px;
+}
+.visual .vlabel{
+  display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--indigo);
+  text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px;
+}
+.visual .vdesc{font-size:13.3px; color:#4B4966; line-height:1.6;}
+.visual .vlook{margin-top:10px; display:flex; gap:14px; flex-wrap:wrap;}
+.visual .vlook span{font-size:12px; color:#4B4966; display:flex; align-items:center; gap:5px;}
+
+/* callouts */
+.callout{
+  border-radius:13px; padding:14px 18px; margin:14px 0 18px; font-size:13.6px; line-height:1.6;
+  display:flex; gap:12px; align-items:flex-start; border:1px solid transparent;
+}
+.callout .icon{font-size:16px; flex:none; margin-top:1px;}
+.callout.tip{background:#EAF6FF; color:#0B5A8A; border-color:#CFEBFF;}
+.callout.important{background:var(--warning-bg); color:#8A5A05; border-color:#F5DFA6;}
+.callout.warning{background:var(--error-bg); color:#9B2C33; border-color:#F5C6C9;}
+.callout.success{background:var(--success-bg); color:#0A7A52; border-color:#BFEDD8;}
+.callout.note{background:var(--note-bg); color:var(--note-text); border-color:#DBDEFB;}
+.callout b{font-weight:700;}
+
+/* badges */
+.badge-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px;}
+.badge{
+  font-size:11.5px; font-weight:600; padding:4px 11px; border-radius:999px; border:1px solid;
+}
+.badge.blue{background:#EAF2FF; color:#1D4ED8; border-color:#CFE1FF;}
+.badge.green{background:var(--success-bg); color:#0A7A52; border-color:#BFEDD8;}
+.badge.amber{background:var(--warning-bg); color:#8A5A05; border-color:#F5DFA6;}
+.badge.red{background:var(--error-bg); color:#9B2C33; border-color:#F5C6C9;}
+.badge.purple{background:var(--note-bg); color:var(--note-text); border-color:#DBDEFB;}
+
+/* workflow strip */
+.flow{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:16px 0 20px;
+  background:#FAFAFD; border:1px solid var(--border); border-radius:14px; padding:18px;
+}
+.flow .fnode{
+  background:#fff; border:1px solid var(--border); border-radius:11px; padding:9px 14px;
+  font-size:12.6px; font-weight:600; color:var(--text); box-shadow:var(--shadow-sm);
+}
+.flow .farrow{color:var(--cyan); font-size:16px; font-weight:700;}
+
+/* footer */
+.footer{
+  margin-top:70px; padding:36px 30px; text-align:center; border-top:1px solid var(--border);
+}
+.footer p{color:var(--text-muted); font-size:13px;}
+.footer .grad-text{
+  background:var(--grad-primary); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700;
+}
+
+.back-top{
+  position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%;
+  background:var(--grad-primary); color:#fff; border:none; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:center; font-size:18px; cursor:pointer;
+  opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:150;
+}
+.back-top.show{opacity:1; pointer-events:auto;}
+.back-top:hover{transform:translateY(-3px);}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+  .toc-grid{grid-template-columns:1fr;}
+}
+@media (max-width: 860px){
+  :root{--sidebar-w:270px;}
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .progress-track{left:0;}
+  .sidebar-toggle{display:flex; align-items:center; justify-content:center;}
+  .sidebar-overlay.show{display:block;}
+  .hero{padding:88px 24px 48px; border-radius:0 0 24px 24px;}
+  .hero h1{font-size:32px;}
+  .content{padding:0 18px 80px;}
+}
+@media (max-width: 520px){
+  .hero-stats{gap:10px;}
+  .stat-chip{min-width:100px; padding:11px 14px;}
+  .topic{padding:20px 18px;}
+  .part-header{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⌥</div>
+      <div class="brand-text">
+        <div class="t1">GitHub Mastery</div>
+        <div class="t2">Developer Docs</div>
+      </div>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Start</div>
+      <a class="nav-link" data-target="toc"><span class="dot"></span>Overview &amp; Contents</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part I — Fundamentals</div>
+      <a class="nav-link" data-target="sec-1"><span class="dot"></span>01 What is GitHub</a>
+      <a class="nav-link" data-target="sec-2"><span class="dot"></span>02 Why It Matters</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part II — Repositories</div>
+      <a class="nav-link" data-target="sec-3"><span class="dot"></span>03 Create a Repository</a>
+      <a class="nav-link" data-target="sec-4"><span class="dot"></span>04 Public vs Private</a>
+      <a class="nav-link" data-target="sec-5"><span class="dot"></span>05 Repository Structure</a>
+      <a class="nav-link" data-target="sec-6"><span class="dot"></span>06 README.md</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part III — Core Workflow</div>
+      <a class="nav-link" data-target="sec-7"><span class="dot"></span>07 Commit</a>
+      <a class="nav-link" data-target="sec-8"><span class="dot"></span>08 Branch</a>
+      <a class="nav-link" data-target="sec-9"><span class="dot"></span>09 Fork</a>
+      <a class="nav-link" data-target="sec-10"><span class="dot"></span>10 Clone</a>
+      <a class="nav-link" data-target="sec-11"><span class="dot"></span>11 Remote</a>
+      <a class="nav-link" data-target="sec-12"><span class="dot"></span>12 Pull</a>
+      <a class="nav-link" data-target="sec-13"><span class="dot"></span>13 Push</a>
+      <a class="nav-link" data-target="sec-14"><span class="dot"></span>14 Commit History</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part IV — Collaboration</div>
+      <a class="nav-link" data-target="sec-15"><span class="dot"></span>15 Pull Request</a>
+      <a class="nav-link" data-target="sec-16"><span class="dot"></span>16 Issues</a>
+      <a class="nav-link" data-target="sec-17"><span class="dot"></span>17 Labels</a>
+      <a class="nav-link" data-target="sec-18"><span class="dot"></span>18 Milestones</a>
+      <a class="nav-link" data-target="sec-19"><span class="dot"></span>19 Discussions</a>
+      <a class="nav-link" data-target="sec-20"><span class="dot"></span>20 Watch / Star / Fork</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part V — Hosting &amp; Teams</div>
+      <a class="nav-link" data-target="sec-21"><span class="dot"></span>21 GitHub Pages</a>
+      <a class="nav-link" data-target="sec-22"><span class="dot"></span>22 Collaborators &amp; Teams</a>
+      <a class="nav-link" data-target="sec-23"><span class="dot"></span>23 Project Boards</a>
+    </div>
+
+    <div class="nav-part">
+      <div class="nav-part-label">Part VI — Security &amp; Speed</div>
+      <a class="nav-link" data-target="sec-24"><span class="dot"></span>24 Security Features</a>
+      <a class="nav-link" data-target="sec-25"><span class="dot"></span>25 Shortcuts</a>
+    </div>
+
+    <div class="sidebar-cta">
+      <p>Jump to search anywhere on GitHub.com</p>
+      <div class="kbd"><kbd>/</kbd></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow"><span class="pulse"></span> COMPLETE TUTORIAL GUIDE</div>
+        <h1>Master GitHub — from your<br><span>first repo</span> to full team workflows</h1>
+        <p class="lead">A single, structured reference covering everything a developer needs: repositories, the core Git workflow, collaboration tools, hosting, team management, security, and productivity shortcuts.</p>
+        <div class="hero-stats">
+          <div class="stat-chip"><div class="num">25</div><div class="lbl">Concepts</div></div>
+          <div class="stat-chip"><div class="num">6</div><div class="lbl">Modules</div></div>
+          <div class="stat-chip"><div class="num">12</div><div class="lbl">Source Pages</div></div>
+          <div class="stat-chip"><div class="num">100%</div><div class="lbl">Beginner‑Ready</div></div>
+        </div>
+        <div class="level-badge">🟢 Beginner → Intermediate</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- TOC -->
+      <section class="toc-section" id="toc">
+        <div class="section-kicker"><div class="bar"></div><span>Table of Contents</span></div>
+        <h2 class="section-title">Six modules, top to bottom</h2>
+        <p class="section-sub">Content is grouped in the order you'll actually use it — start with the fundamentals, move through the daily Git workflow, then into collaboration, hosting, and security.</p>
+
+        <div class="toc-grid">
+          <div class="toc-card" data-target="sec-1">
+            <div class="part-num">I</div>
+            <h4>GitHub Fundamentals</h4>
+            <ul><li>What is GitHub?</li><li>Why GitHub is Important</li></ul>
+          </div>
+          <div class="toc-card" data-target="sec-3">
+            <div class="part-num">II</div>
+            <h4>Repositories</h4>
+            <ul><li>Create a Repository</li><li>Public vs Private</li><li>Repository Structure</li><li>README.md</li></ul>
+          </div>
+          <div class="toc-card" data-target="sec-7">
+            <div class="part-num">III</div>
+            <h4>Core Git/GitHub Workflow</h4>
+            <ul><li>Commit · Branch · Fork</li><li>Clone · Remote</li><li>Pull · Push</li><li>Commit History</li></ul>
+          </div>
+          <div class="toc-card" data-target="sec-15">
+            <div class="part-num">IV</div>
+            <h4>Collaboration Features</h4>
+            <ul><li>Pull Requests · Issues</li><li>Labels · Milestones</li><li>Discussions</li><li>Watch / Star / Fork</li></ul>
+          </div>
+          <div class="toc-card" data-target="sec-21">
+            <div class="part-num">V</div>
+            <h4>Hosting &amp; Teams</h4>
+            <ul><li>GitHub Pages</li><li>Collaborators &amp; Teams</li><li>Project Boards</li></ul>
+          </div>
+          <div class="toc-card" data-target="sec-24">
+            <div class="part-num">VI</div>
+            <h4>Security &amp; Productivity</h4>
+            <ul><li>Dependabot · Secrets</li><li>Code Scanning · 2FA</li><li>Keyboard Shortcuts</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PART I ============ -->
+      <div class="part-block" id="part-1">
+        <div class="part-header">
+          <div class="part-badge">I</div>
+          <div><h2>GitHub Fundamentals</h2><p>The mental model before you touch any commands</p></div>
+        </div>
+
+        <article class="topic" id="sec-1">
+          <div class="topic-head"><div class="topic-num">01</div><h3>What is GitHub?</h3></div>
+          <div class="topic-purpose">🎯 Understand what GitHub is and how it relates to Git</div>
+          <ul class="bullets">
+            <li>GitHub is a web-based platform built on top of Git. It helps developers store, manage, and collaborate on code.</li>
+            <li>It provides hosting for Git repositories along with many additional features built for teamwork.</li>
+          </ul>
+          <div class="flow">
+            <div class="fnode">👤 Developer (You)</div>
+            <div class="farrow">⇄</div>
+            <div class="fnode">☁️ GitHub (Cloud)</div>
+            <div class="farrow">⇄</div>
+            <div class="fnode">👥 Other Developers</div>
+          </div>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 01 — Push / Pull / Collaborate diagram</div>
+            <div class="vdesc">A flow diagram shows a Developer (You) connected to GitHub (Cloud) with two labeled arrows — <b>Push</b> (sending code from your machine up to GitHub) and <b>Pull</b> (bringing changes from GitHub down to your machine). A second arrow labeled <b>Collaborate</b> connects GitHub (Cloud) to "Other Developers," showing GitHub as the shared hub through which teams work together.</div>
+          </div>
+          <div class="callout note"><span class="icon">📌</span><div><b>Note:</b> GitHub = Git (Version Control) + Cloud (Collaboration).</div></div>
+        </article>
+
+        <article class="topic" id="sec-2">
+          <div class="topic-head"><div class="topic-num">02</div><h3>Why GitHub is Important</h3></div>
+          <div class="topic-purpose">🎯 Understand the practical benefits GitHub brings to developers and teams</div>
+          <div class="badge-row">
+            <span class="badge blue">Code Hosting</span>
+            <span class="badge purple">Version Control</span>
+            <span class="badge green">Collaboration</span>
+            <span class="badge amber">Open Source</span>
+            <span class="badge blue">Portfolio Building</span>
+            <span class="badge purple">CI/CD &amp; Automation</span>
+            <span class="badge green">Issue Tracking</span>
+            <span class="badge amber">Project Management</span>
+          </div>
+          <p class="desc" style="margin-top:14px;">Together, these turn GitHub from "a place to store code" into the operating system for how modern software teams plan, build, review, and ship.</p>
+        </article>
+      </div>
+
+      <!-- ============ PART II ============ -->
+      <div class="part-block" id="part-2">
+        <div class="part-header">
+          <div class="part-badge">II</div>
+          <div><h2>Repositories</h2><p>Where your project actually lives</p></div>
+        </div>
+
+        <article class="topic" id="sec-3">
+          <div class="topic-head"><div class="topic-num">03</div><h3>Create a Repository</h3></div>
+          <div class="topic-purpose">🎯 Learn how to create a new repository — the storage space where your project files and revision history live</div>
+          <div class="steps">
+            <div class="step"><div class="step-circle"></div><div class="step-text">Go to <b>GitHub.com</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Click the <b>"+"</b> icon → select <b>New repository</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Add a <b>Repository name</b> and an optional <b>Description</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Choose <b>Public</b> or <b>Private</b> visibility</div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Click <b>Create repository</b></div></div>
+          </div>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 02 — "New repository" form</div>
+            <div class="vdesc">A mock UI form titled "New repository" containing a Repository name field (example: <code class="kbd">my-project</code>), a Description field (example: "My awesome project"), Public/Private radio buttons, and a green "Create repository" button.</div>
+            <div class="vlook">
+              <span>🔵 Repository name field</span>
+              <span>🟡 Public / Private toggle</span>
+              <span>🟢 Create repository button</span>
+            </div>
+          </div>
+          <div class="callout success"><span class="icon">✅</span><div><b>Result:</b> An empty repository is created and ready for your first commit.</div></div>
+        </article>
+
+        <article class="topic" id="sec-4">
+          <div class="topic-head"><div class="topic-num">04</div><h3>Public vs Private Repository</h3></div>
+          <div class="topic-purpose">🎯 Choose the right visibility for your project</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Public Repo</th><th>Private Repo</th></tr></thead>
+              <tbody>
+                <tr><td>Anyone can view</td><td>Only you and invited people can view</td></tr>
+                <tr><td>Useful for open source</td><td>For personal or company projects</td></tr>
+                <tr><td>Great for portfolio</td><td>More secure</td></tr>
+                <tr><td>Code is visible to all</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-5">
+          <div class="topic-head"><div class="topic-num">05</div><h3>Repository Structure</h3></div>
+          <div class="topic-purpose">🎯 Know the standard folders and files inside a typical repository</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code class="kbd">.github/</code></td><td>GitHub-specific files (workflows, templates)</td></tr>
+                <tr><td><code class="kbd">src/</code></td><td>Source code</td></tr>
+                <tr><td><code class="kbd">docs/</code></td><td>Documentation</td></tr>
+                <tr><td><code class="kbd">tests/</code></td><td>Test files</td></tr>
+                <tr><td><code class="kbd">.gitignore</code></td><td>Files/folders Git should ignore</td></tr>
+                <tr><td><code class="kbd">README.md</code></td><td>Project info</td></tr>
+                <tr><td><code class="kbd">LICENSE</code></td><td>License file</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 03 — Repository folder tree</div>
+            <div class="vdesc">A nested folder-tree diagram for <code class="kbd">my-project/</code> listing each item above, with arrows pointing from each item to its purpose.</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-6">
+          <div class="topic-head"><div class="topic-num">06</div><h3>README.md</h3></div>
+          <div class="topic-purpose">🎯 Understand the role of the first file people see in your repository</div>
+          <ul class="bullets">
+            <li>README.md is the first file people see in your repository.</li>
+            <li>It contains information about your project.</li>
+          </ul>
+          <p class="desc"><b>A good README should include:</b></p>
+          <div class="badge-row">
+            <span class="badge blue">Project Title</span>
+            <span class="badge purple">Description</span>
+            <span class="badge green">Features</span>
+            <span class="badge amber">Installation</span>
+            <span class="badge blue">Usage</span>
+            <span class="badge purple">Screenshots</span>
+            <span class="badge green">Contribution Guide</span>
+          </div>
+          <div class="code-block">
+            <div class="code-tag"><span>README.md</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre><span class="g"># My Project</span>
+This is an awesome project.
+
+<span class="g">## Features</span>
+- Fast
+- Lightweight
+
+<span class="g">## Installation</span>
+npm install
+
+<span class="g">## Usage</span>
+node app.js</pre>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ PART III ============ -->
+      <div class="part-block" id="part-3">
+        <div class="part-header">
+          <div class="part-badge">III</div>
+          <div><h2>Core Git/GitHub Workflow</h2><p>The commands you'll type every single day</p></div>
+        </div>
+
+        <article class="topic" id="sec-7">
+          <div class="topic-head"><div class="topic-num">07</div><h3>Commit</h3></div>
+          <div class="topic-purpose">🎯 Understand commits — the fundamental unit of change tracking</div>
+          <ul class="bullets">
+            <li>A commit is a snapshot of your changes.</li>
+            <li>Each commit has a message, an author, a date, and a unique ID.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-tag"><span>terminal</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre><span class="cmt">$</span> git commit -m <span class="g">"Added login page"</span></pre>
+          </div>
+          <div class="callout tip"><span class="icon">💡</span><div><b>Tip:</b> Use clear, present-tense messages ("Add" not "Added"), and keep them short and specific.</div></div>
+        </article>
+
+        <article class="topic" id="sec-8">
+          <div class="topic-head"><div class="topic-num">08</div><h3>Branch</h3></div>
+          <div class="topic-purpose">🎯 Work on features without touching the main codebase</div>
+          <ul class="bullets">
+            <li>A branch is an independent line of development.</li>
+            <li>It lets you work on a feature without affecting the main code.</li>
+            <li>The default branch is usually called <code class="kbd">main</code> (or <code class="kbd">master</code>).</li>
+          </ul>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 04 — Branch &amp; merge diagram</div>
+            <div class="vdesc">The <code class="kbd">main</code> branch runs left to right as a line of commits. A <code class="kbd">feature-login</code> branch splits off, runs in parallel with its own commits, then rejoins main via an arrow labeled "merge."</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Command</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code class="kbd">git branch</code></td><td>List all branches</td></tr>
+                <tr><td><code class="kbd">git branch &lt;name&gt;</code></td><td>Create a new branch</td></tr>
+                <tr><td><code class="kbd">git checkout &lt;name&gt;</code></td><td>Switch branch</td></tr>
+                <tr><td><code class="kbd">git branch -d &lt;name&gt;</code></td><td>Delete branch</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-9">
+          <div class="topic-head"><div class="topic-num">09</div><h3>Fork</h3></div>
+          <div class="topic-purpose">🎯 Copy someone else's repository into your own account</div>
+          <ul class="bullets">
+            <li>A fork is a copy of someone else's repository in your own GitHub account.</li>
+            <li>It lets you freely experiment without affecting the original project.</li>
+          </ul>
+          <div class="flow">
+            <div class="fnode">📄 Original Repository</div>
+            <div class="farrow">→ Fork →</div>
+            <div class="fnode">📄 Your GitHub Account</div>
+          </div>
+          <div class="callout note"><span class="icon">📌</span><div><b>Use case:</b> Contributing to open source projects.</div></div>
+        </article>
+
+        <article class="topic" id="sec-10">
+          <div class="topic-head"><div class="topic-num">10</div><h3>Clone</h3></div>
+          <div class="topic-purpose">🎯 Download a repository to your local machine</div>
+          <ul class="bullets">
+            <li>Clone downloads a repository from GitHub to your local machine.</li>
+            <li>It creates a local copy that you can work on directly.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-tag"><span>terminal</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre><span class="cmt">$</span> git clone <span class="g">&lt;repo-url&gt;</span></pre>
+          </div>
+          <div class="flow">
+            <div class="fnode">☁️ GitHub Repository</div>
+            <div class="farrow">⋯Clone→</div>
+            <div class="fnode">💻 Local Machine</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-11">
+          <div class="topic-head"><div class="topic-num">11</div><h3>Remote</h3></div>
+          <div class="topic-purpose">🎯 Understand the link between your local repo and its hosted version</div>
+          <ul class="bullets">
+            <li>A remote is a version of your project hosted on the internet (like GitHub).</li>
+            <li>It allows you to collaborate with others.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Command</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code class="kbd">git remote -v</code></td><td>Show configured remotes</td></tr>
+                <tr><td><code class="kbd">git remote add origin &lt;url&gt;</code></td><td>Add a remote</td></tr>
+                <tr><td><code class="kbd">git remote remove origin</code></td><td>Remove a remote</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-12">
+          <div class="topic-head"><div class="topic-num">12</div><h3>Pull</h3></div>
+          <div class="topic-purpose">🎯 Fetch and merge changes from GitHub into your local branch</div>
+          <div class="code-block">
+            <div class="code-tag"><span>terminal</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre><span class="cmt">$</span> git pull origin main</pre>
+          </div>
+          <div class="flow">
+            <div class="fnode">☁️ GitHub Remote (Origin)</div>
+            <div class="farrow">⋯Pull→</div>
+            <div class="fnode">💻 Your Local Repository</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-13">
+          <div class="topic-head"><div class="topic-num">13</div><h3>Push</h3></div>
+          <div class="topic-purpose">🎯 Upload your local commits to the remote repository</div>
+          <div class="code-block">
+            <div class="code-tag"><span>terminal</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre><span class="cmt">$</span> git push origin main</pre>
+          </div>
+          <div class="flow">
+            <div class="fnode">💻 Your Local Repository</div>
+            <div class="farrow">⋯Push→</div>
+            <div class="fnode">☁️ GitHub Remote (Origin)</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-14">
+          <div class="topic-head"><div class="topic-num">14</div><h3>GitHub Commit History</h3></div>
+          <div class="topic-purpose">🎯 See how GitHub tracks the full history of a project</div>
+          <ul class="bullets">
+            <li>GitHub stores the complete history of all commits.</li>
+            <li>You can view commits, compare changes, and revert to any previous version.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge blue">View full history</span>
+            <span class="badge purple">Compare commits</span>
+            <span class="badge amber">Revert changes</span>
+            <span class="badge green">Restore deleted files</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ PART IV ============ -->
+      <div class="part-block" id="part-4">
+        <div class="part-header">
+          <div class="part-badge">IV</div>
+          <div><h2>Collaboration Features</h2><p>How teams review, discuss, and ship together</p></div>
+        </div>
+
+        <article class="topic" id="sec-15">
+          <div class="topic-head"><div class="topic-num">15</div><h3>Pull Request (PR)</h3></div>
+          <div class="topic-purpose">🎯 Propose and review changes before they merge</div>
+          <ul class="bullets">
+            <li>A Pull Request is a way to propose changes to a repository.</li>
+            <li>It lets project maintainers review your changes before merging.</li>
+          </ul>
+          <div class="flow">
+            <div class="fnode">🍴 Fork</div><div class="farrow">→</div>
+            <div class="fnode">📝 Make Changes</div><div class="farrow">→</div>
+            <div class="fnode">🔀 Create PR</div><div class="farrow">→</div>
+            <div class="fnode">👁️ Review</div><div class="farrow">→</div>
+            <div class="fnode">✅ Merge</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-16">
+          <div class="topic-head"><div class="topic-num">16</div><h3>Issues</h3></div>
+          <div class="topic-purpose">🎯 Track tasks, bugs, and feature requests</div>
+          <ul class="bullets">
+            <li>Issues are used to track tasks, bugs, feature requests, or improvements.</li>
+            <li>They help in managing overall project work.</li>
+          </ul>
+          <div class="callout note"><span class="icon">📌</span><div><b>Use case:</b> Bug reports, feature requests, discussions, To‑Do tracking.</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>🟢 Open</td><td>Issue is active</td></tr>
+                <tr><td>🟡 In Progress</td><td>Work is being done</td></tr>
+                <tr><td>🔴 Closed</td><td>Issue is resolved</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-17">
+          <div class="topic-head"><div class="topic-num">17</div><h3>Labels</h3></div>
+          <div class="topic-purpose">🎯 Categorize issues and pull requests</div>
+          <ul class="bullets">
+            <li>Labels help in categorizing issues and pull requests.</li>
+            <li>You can create custom labels with different colors and names.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge red">bug</span>
+            <span class="badge green">enhancement</span>
+            <span class="badge blue">documentation</span>
+            <span class="badge amber">help wanted</span>
+            <span class="badge purple">good first issue</span>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-18">
+          <div class="topic-head"><div class="topic-num">18</div><h3>Milestones</h3></div>
+          <div class="topic-purpose">🎯 Track progress toward a specific goal or release</div>
+          <ul class="bullets">
+            <li>Milestones help in tracking progress towards a specific goal or release.</li>
+            <li>Issues and PRs can be assigned to a milestone.</li>
+          </ul>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 05 — Milestone example</div>
+            <div class="vdesc">A milestone box titled "v1.0 Release" with due date "30 June 2025," with an arrow pointing to its assigned items: Issue #12, Issue #15, PR #8, PR #9.</div>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-19">
+          <div class="topic-head"><div class="topic-num">19</div><h3>Discussions</h3></div>
+          <div class="topic-purpose">🎯 A dedicated space for community conversation</div>
+          <ul class="bullets">
+            <li>GitHub Discussions is a place to have conversations with the community.</li>
+            <li>Useful for Q&amp;A, ideas, and general discussions.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge blue">Q&amp;A</span><span class="badge purple">Ideas</span>
+            <span class="badge green">Show and tell</span><span class="badge amber">General</span>
+            <span class="badge blue">Announcements</span>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-20">
+          <div class="topic-head"><div class="topic-num">20</div><h3>Watch, Star &amp; Fork</h3></div>
+          <div class="topic-purpose">🎯 Lightweight ways to engage with a repository</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>👁️ Watch</td><td>Get notified about new activity → Stay Updated</td></tr>
+                <tr><td>⭐ Star</td><td>Show appreciation, like a "Like" → Show Support</td></tr>
+                <tr><td>🍴 Fork</td><td>Create a copy for your own changes → Contribute</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout success"><span class="icon">✅</span><div>These small actions support the open source community and motivate developers.</div></div>
+        </article>
+      </div>
+
+      <!-- ============ PART V ============ -->
+      <div class="part-block" id="part-5">
+        <div class="part-header">
+          <div class="part-badge">V</div>
+          <div><h2>Hosting, Teams &amp; Project Management</h2><p>Publish sites, manage people, organize work</p></div>
+        </div>
+
+        <article class="topic" id="sec-21">
+          <div class="topic-head"><div class="topic-num">21</div><h3>GitHub Pages</h3></div>
+          <div class="topic-purpose">🎯 Host a website directly from your repository</div>
+          <ul class="bullets">
+            <li>GitHub Pages allows you to host websites directly from your repository.</li>
+            <li>Well suited for project documentation, portfolios, and blogs.</li>
+          </ul>
+          <div class="steps">
+            <div class="step"><div class="step-circle"></div><div class="step-text">Go to your repository → <b>Settings</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Scroll to <b>"Pages"</b> in the left sidebar</div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Choose the branch to publish from (<code class="kbd">main</code> / <code class="kbd">gh-pages</code>)</div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Click <b>Save</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Your site publishes at the URL below</div></div>
+          </div>
+          <div class="code-block">
+            <div class="code-tag"><span>url pattern</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre>https://<span class="g">&lt;username&gt;</span>.github.io/<span class="g">&lt;repo&gt;</span></pre>
+          </div>
+          <p class="desc"><b>Example:</b> username <code class="kbd">roshanikumari28</code>, repo <code class="kbd">study-notes</code> → <code class="kbd">https://roshanikumari28.github.io/study-notes</code></p>
+          <div class="badge-row">
+            <span class="badge blue">Project showcase</span><span class="badge purple">Docs &amp; tutorials</span>
+            <span class="badge green">Personal portfolio</span><span class="badge amber">Static websites</span>
+          </div>
+          <div class="callout important"><span class="icon">⚠️</span><div><b>Important:</b> Only static files (HTML, CSS, JS) are supported. No server-side code.</div></div>
+        </article>
+
+        <article class="topic" id="sec-22">
+          <div class="topic-head"><div class="topic-num">22</div><h3>Collaborators &amp; Teams</h3></div>
+          <div class="topic-purpose">🎯 Add people to a repository and manage their access</div>
+          <div class="steps">
+            <div class="step"><div class="step-circle"></div><div class="step-text">Go to <b>Settings → Collaborators</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Click <b>"Add people"</b></div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Enter their username or email</div></div>
+            <div class="step"><div class="step-circle"></div><div class="step-text">Choose a permission level</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Level</th><th>Access</th></tr></thead>
+              <tbody>
+                <tr><td>Read</td><td>Can view</td></tr>
+                <tr><td>Triage</td><td>Manage issues and PRs</td></tr>
+                <tr><td>Write</td><td>Push and manage code</td></tr>
+                <tr><td>Maintain</td><td>Manage repository settings</td></tr>
+                <tr><td>Admin</td><td>Full control</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="desc"><b>GitHub Teams</b> help manage multiple people with shared roles and permissions:</p>
+          <ul class="bullets">
+            <li>Create a team</li>
+            <li>Add members</li>
+            <li>Give the team access to multiple repositories</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="sec-23">
+          <div class="topic-head"><div class="topic-num">23</div><h3>Project Boards</h3></div>
+          <div class="topic-purpose">🎯 Organize tasks with a Kanban-style board</div>
+          <ul class="bullets">
+            <li>Project Boards (Kanban style) help in organizing tasks.</li>
+            <li>You can drag and drop tasks across columns as work progresses.</li>
+          </ul>
+          <div class="visual">
+            <div class="vlabel">🖼️ Visual 06 — Kanban board</div>
+            <div class="vdesc">Three columns — <b>To Do</b>, <b>In Progress</b>, <b>Done</b> — each holding checkbox-style task cards (e.g. Task 1–2 in To Do, Task 3 in In Progress, Task 4–5 in Done).</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ PART VI ============ -->
+      <div class="part-block" id="part-6">
+        <div class="part-header">
+          <div class="part-badge">VI</div>
+          <div><h2>Security &amp; Productivity</h2><p>Keep the project safe and move faster</p></div>
+        </div>
+
+        <article class="topic" id="sec-24">
+          <div class="topic-head"><div class="topic-num">24</div><h3>Security Features</h3></div>
+          <div class="topic-purpose">🎯 The built-in tools GitHub provides to keep repositories secure</div>
+
+          <p class="desc"><b>🤖 Dependabot</b></p>
+          <ul class="bullets"><li>Automatically checks your dependencies and opens PRs to update vulnerable packages.</li></ul>
+          <div class="badge-row"><span class="badge green">Keeps project secure</span><span class="badge blue">Reduces manual work</span><span class="badge purple">Prevents known vulnerabilities</span></div>
+
+          <p class="desc" style="margin-top:16px;"><b>🔒 Secrets</b></p>
+          <ul class="bullets"><li>Store sensitive information (API keys, tokens) in encrypted form.</li></ul>
+          <div class="code-block">
+            <div class="code-tag"><span>path</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre>Settings → Secrets and variables → Actions → New repository secret
+<span class="cmt">Example: API_KEY, DB_PASSWORD</span></pre>
+          </div>
+
+          <p class="desc"><b>🔍 Code Scanning</b></p>
+          <ul class="bullets"><li>Automatically scans your code for security vulnerabilities and bad practices.</li></ul>
+          <div class="badge-row"><span class="badge blue">Detects security issues</span><span class="badge purple">Multi-language support</span><span class="badge green">Integrates with PR workflow</span></div>
+
+          <p class="desc" style="margin-top:16px;"><b>🔐 2FA (Two-Factor Authentication)</b></p>
+          <ul class="bullets"><li>Adds an extra layer of security to your account.</li></ul>
+          <div class="code-block">
+            <div class="code-tag"><span>path</span><div class="dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div></div>
+            <pre>Settings → Password and authentication → Enable 2FA</pre>
+          </div>
+        </article>
+
+        <article class="topic" id="sec-25">
+          <div class="topic-head"><div class="topic-num">25</div><h3>GitHub Shortcuts</h3></div>
+          <div class="topic-purpose">🎯 Speed up everyday navigation with keyboard shortcuts</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+              <tbody>
+                <tr><td>Go to Dashboard</td><td><code class="kbd">g</code> + <code class="kbd">h</code></td></tr>
+                <tr><td>Go to Notifications</td><td><code class="kbd">g</code> + <code class="kbd">n</code></td></tr>
+                <tr><td>Go to Your Profile</td><td><code class="kbd">g</code> + <code class="kbd">p</code></td></tr>
+                <tr><td>Go to Repositories</td><td><code class="kbd">g</code> + <code class="kbd">r</code></td></tr>
+                <tr><td>Go to Issues</td><td><code class="kbd">g</code> + <code class="kbd">i</code></td></tr>
+                <tr><td>Go to Pull Requests</td><td><code class="kbd">g</code> + <code class="kbd">p</code></td></tr>
+                <tr><td>Go to Discussions</td><td><code class="kbd">g</code> + <code class="kbd">d</code></td></tr>
+                <tr><td>Go to Settings</td><td><code class="kbd">g</code> + <code class="kbd">s</code></td></tr>
+                <tr><td>Search anything</td><td><code class="kbd">/</code></td></tr>
+                <tr><td>Open Command Palette</td><td><code class="kbd">Ctrl</code> + <code class="kbd">k</code></td></tr>
+                <tr><td>Copy File Path</td><td><code class="kbd">y</code></td></tr>
+                <tr><td>Edit File</td><td><code class="kbd">e</code></td></tr>
+                <tr><td>Delete File</td><td><code class="kbd">d</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout tip"><span class="icon">💡</span><div><b>Tip:</b> Install the GitHub CLI for more powerful workflows directly in your terminal.</div></div>
+
+          <p class="desc" style="margin-top:18px;"><b>Why learn these features?</b></p>
+          <ul class="bullets">
+            <li>Helps in efficient collaboration</li>
+            <li>Improves code quality and security</li>
+            <li>Speeds up development workflow</li>
+            <li>Essential for your resume and interviews</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="footer">
+        <p><span class="grad-text">Master GitHub, and you master modern development.</span><br>Keep Learning, Keep Building, Keep Growing.</p>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('sidebarToggle');
+  const overlay = document.getElementById('sidebarOverlay');
+  function openSidebar(){ sidebar.classList.add('open'); overlay.classList.add('show'); }
+  function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  toggle.addEventListener('click', () => {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+
+  // click-to-scroll for nav links and toc cards
+  document.querySelectorAll('[data-target]').forEach(el => {
+    el.addEventListener('click', () => {
+      const t = document.getElementById(el.getAttribute('data-target'));
+      if (t) { t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      if (window.innerWidth <= 860) closeSidebar();
+    });
+  });
+
+  // progress bar + back-to-top
+  const fill = document.getElementById('progressFill');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    fill.style.width = scrolled + '%';
+    backTop.classList.toggle('show', h.scrollTop > 600);
+  });
+  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // scrollspy
+  const navLinks = Array.from(document.querySelectorAll('.nav-link[data-target]'));
+  const targets = navLinks.map(l => document.getElementById(l.getAttribute('data-target'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = navLinks.find(l => l.getAttribute('data-target') === entry.target.id);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => io.observe(t));
+</script>
+
+</body>
+</html>
